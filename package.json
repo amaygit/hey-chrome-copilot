@@ -1,6 +1,12 @@
 {
-  "name": "hey-chrome", "version": "1.1.0", "private": true, "type": "module",
-  "description": "Voice browser copilot: Chrome MV3 extension and local Gemini backend",
-  "engines": { "node": ">=22" },
-  "scripts": { "setup": "node scripts/setup.mjs", "start": "node server/index.mjs", "test": "node --test tests/*.test.mjs", "check": "node scripts/check.mjs" }
+  "name": "chromemate-deployment-wrapper",
+  "version": "1.13.1",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tar -xzf hey-chrome-source.tar.gz --strip-components=1 && npm ci --ignore-scripts && npm run check && npm test",
+    "start": "node server/index.mjs"
+  }
 }

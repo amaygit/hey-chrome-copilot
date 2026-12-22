@@ -3,9 +3,9 @@ services:
     name: hey-chrome-copilot
     runtime: node
     plan: free
-    buildCommand: tar -xzf hey-chrome-source.tar.gz --strip-components=1 && node --check server/index.mjs
+    buildCommand: tar -xzf hey-chrome-source.tar.gz --strip-components=1 && npm ci --ignore-scripts && npm run check && npm test
     startCommand: node server/index.mjs
-    healthCheckPath: /healthz
+    healthCheckPath: /readyz
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -13,12 +13,28 @@ services:
         value: 0.0.0.0
       - key: HIGH_ACCURACY
         value: "true"
+      - key: AI_PROVIDER
+        value: groq
+      - key: VERIFY_PROVIDER
+        value: same
+      - key: RESEARCH_PROVIDER
+        value: browser
+      - key: AI_FALLBACK_ENABLED
+        value: "true"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TURN_TIMEOUT_MS
+        value: "60000"
+      - key: KEYLESS_SEARCH
+        value: "false"
       - key: GEMINI_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.1-flash-lite
       - key: GEMINI_SEARCH_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.1-flash-lite
       - key: GEMINI_VERIFY_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.1-flash-lite
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_VERIFY_API_KEY
@@ -26,4 +42,4 @@ services:
       - key: BACKEND_TOKEN
         sync: false
       - key: ACCESS_MEMBERS_JSON
-        value: "[]"
+        sync: false
